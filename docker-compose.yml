@@ -1,0 +1,19 @@
+services:
+  ia-factory:
+    build: .
+    container_name: ia-factory
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:8080:8080"
+    volumes:
+      - ia_factory_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    mem_limit: 1200m
+    cpus: 1.5
+volumes:
+  ia_factory_data:
